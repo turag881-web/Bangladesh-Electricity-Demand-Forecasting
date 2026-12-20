@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bangladesh Electricity Forecast</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="wrap">
+<header><p class="eyebrow">MACHINE LEARNING • BANGLADESH POWER SECTOR</p>
+<h1>Electricity Demand Forecast</h1>
+<p>Estimate next-day national evening peak demand and load-shedding risk.</p></header>
+{% if prediction is not none %}
+<section class="result"><h2>Prediction result</h2><div class="number">{{ prediction }} <small>MW</small></div>
+<p>{{ risk }}</p><small>Risk threshold used by the classifier: {{ threshold }} MW (training-period 75th percentile).</small></section>
+{% endif %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form action="/predict" method="post">
+<div class="grid">
+<label>Target date<input type="date" name="target_date" value="{{ today }}" required></label>
+<label>Holiday category<input type="number" name="holiday_cat" min="0" step="1" value="0" required></label>
+<label>Dhaka maximum temperature (°C)<input type="number" name="temperature" step="0.1" value="34" required></label>
+<label>Minimum generation forecast up to 8:00 hrs. (MW)<input type="number" name="morning_forecast" step="0.1" value="9000" required></label>
+<label>Gas / liquid fuel limitation (MW)<input type="number" name="gas" step="0.1" value="1000" required></label>
+<label>Coal supply limitation (MW)<input type="number" name="coal" step="0.1" value="0" required></label>
+<label>Low water level in Kaptai lake (MW)<input type="number" name="kaptai" step="0.1" value="0" required></label>
+<label>Plants shutdown / maintenance (MW)<input type="number" name="maintenance" step="0.1" value="500" required></label>
+<label>Previous-day peak demand lag 1 (MW)<input type="number" name="lag_1d" step="0.1" value="12000" required></label>
+<label>7-day previous peak demand lag 7 (MW)<input type="number" name="lag_7d" step="0.1" value="11800" required></label>
+<label>14-day previous peak demand lag 14 (MW)<input type="number" name="lag_14d" step="0.1" value="11700"></label>
+</div><button type="submit">Predict demand</button>
+</form>
+<footer>Academic demonstration only. Predictions depend on the supplied inputs and historical dataset; they are not official BPDB forecasts.</footer>
+</main></body></html>

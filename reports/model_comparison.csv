@@ -1,0 +1,4 @@
+Model,Validation_MAE_MW,Selected_for_final_test
+Ridge,1480.8911686409538,True
+Random Forest,1980.26111183991,False
+Gradient Boosting,2032.0841207064998,False
